@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "TelecomPlus API",
+    "description": "API completa para el sistema de gestión de telecomunicaciones TelecomPlus S.A.S.\n\n## 🚀 Inicio Rápido\n\n1. Registra un usuario o usa las credenciales de prueba\n2. Inicia sesión para obtener tu token JWT\n3. Copia el token y úsalo en las peticiones protegidas\n\n## 👥 Usuarios de Prueba\n\n**Admin:**\n- Email: admin@telecomplus.com\n- Password: admin123\n\n**Cliente:**\n- Email: john@example.com\n- Password: password123",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 Autenticación",
+      "item": [
+        {
+          "name": "Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/register", "host": ["{{base_url}}"], "path": ["api", "register"]},
+            "description": "Crea una nueva cuenta de cliente.\n\n**Campos requeridos:**\n- name: Nombre completo\n- email: Email único\n- password: Mínimo 8 caracteres\n- password_confirmation: Debe coincidir con password\n\n**Respuesta exitosa:**\nRetorna el usuario creado y un token JWT para autenticación."
+          }
+        }
+,
+        {
+          "name": "Iniciar Sesión",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@telecomplus.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/login", "host": ["{{base_url}}"], "path": ["api", "login"]},
+            "description": "Inicia sesión con email y contraseña.\n\n**Importante:** Copia el token de la respuesta y guárdalo en la variable de entorno 'token' para usarlo en otras peticiones.\n\n**Usuarios de prueba:**\n- Admin: admin@telecomplus.com / admin123\n- Cliente: john@example.com / password123"
+          }
+        },
+        {
+          "name": "Obtener Usuario Actual",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/me", "host": ["{{base_url}}"], "path": ["api", "me"]},
+            "description": "Obtiene la información del usuario autenticado.\n\n**Requiere:** Token JWT en el header Authorization"
+          }
+        },
+        {
+          "name": "Cerrar Sesión",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/logout", "host": ["{{base_url}}"], "path": ["api", "logout"]},
+            "description": "Cierra la sesión del usuario y revoca el token actual."
+          }
+        }
+      ],
+      "description": "Endpoints para registro, login y gestión de sesiones."
+    }
+,
+    {
+      "name": "📋 Contratos (Cliente)",
+      "item": [
+        {
+          "name": "Listar Mis Contratos",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/contracts", "host": ["{{base_url}}"], "path": ["api", "contracts"]},
+            "description": "Lista todos los contratos del cliente autenticado.\n\n**Incluye:** Servicios asociados a cada contrato"
+          }
+        },
+        {
+          "name": "Crear Contrato",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/contracts", "host": ["{{base_url}}"], "path": ["api", "contracts"]},
+            "description": "Crea un nuevo contrato para el cliente.\n\n**Nota:** El número de contrato y fecha se generan automáticamente.\n\n**Límite:** Máximo 1 contrato por cliente"
+          }
+        }
+      ],
+      "description": "Gestión de contratos para clientes."
+    }
+,
+    {
+      "name": "👨‍💼 Admin - Clientes",
+      "item": [
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/admin/clients", "host": ["{{base_url}}"], "path": ["api", "admin", "clients"]},
+            "description": "Lista todos los clientes que tienen contratos.\n\n**Solo Admin:** Requiere rol de administrador\n\n**Incluye:** Contratos y servicios de cada cliente"
+          }
+        },
+        {
+          "name": "Estadísticas Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/admin/dashboard-stats", "host": ["{{base_url}}"], "path": ["api", "admin", "dashboard-stats"]},
+            "description": "Obtiene estadísticas generales del sistema.\n\n**Retorna:**\n- Total de clientes con contratos\n- Total de contratos\n- Total de servicios\n- Contratos activos"
+          }
+        }
+      ],
+      "description": "Endpoints administrativos para gestión de clientes."
+    }
+,
+    {
+      "name": "👨‍💼 Admin - Contratos",
+      "item": [
+        {
+          "name": "Buscar Contrato",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/admin/contracts/search/CT2927697D", "host": ["{{base_url}}"], "path": ["api", "admin", "contracts", "search", "CT2927697D"]},
+            "description": "Busca un contrato por su número.\n\n**Ejemplo:** CT2927697D\n\n**Retorna:** Información del cliente, contrato y servicios asociados"
+          }
+        },
+        {
+          "name": "Cambiar Estado Contrato",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"inactive\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/admin/contracts/1/status", "host": ["{{base_url}}"], "path": ["api", "admin", "contracts", "1", "status"]},
+            "description": "Cambia el estado de un contrato.\n\n**Estados válidos:**\n- active: Contrato activo\n- inactive: Contrato inactivo"
+          }
+        },
+        {
+          "name": "Eliminar Contrato",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/admin/contracts/1", "host": ["{{base_url}}"], "path": ["api", "admin", "contracts", "1"]},
+            "description": "Elimina un contrato.\n\n**Restricción:** Solo se puede eliminar si NO tiene servicios asociados"
+          }
+        }
+      ],
+      "description": "Gestión administrativa de contratos."
+    }
+,
+    {
+      "name": "👨‍💼 Admin - Servicios",
+      "item": [
+        {
+          "name": "Listar Todos los Servicios",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/admin/services", "host": ["{{base_url}}"], "path": ["api", "admin", "services"]},
+            "description": "Lista todos los servicios del sistema.\n\n**Incluye:** Información del contrato y cliente asociado"
+          }
+        },
+        {
+          "name": "Crear Servicio",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contract_id\": 1,\n  \"plan_name\": \"Básico\",\n  \"price\": 25,\n  \"mbps\": 100\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/admin/services", "host": ["{{base_url}}"], "path": ["api", "admin", "services"]},
+            "description": "Crea un nuevo servicio para un contrato.\n\n**Planes disponibles:**\n- Básico: $25 - 100 Mbps\n- Familiar: $40 - 250 Mbps\n- Premium: $50 - 500 Mbps\n\n**Nota:** El código de servicio se genera automáticamente"
+          }
+        },
+        {
+          "name": "Actualizar Servicio",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plan_name\": \"Premium\",\n  \"price\": 50,\n  \"mbps\": 500\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/admin/services/1", "host": ["{{base_url}}"], "path": ["api", "admin", "services", "1"]},
+            "description": "Actualiza los datos de un servicio existente."
+          }
+        }
+,
+        {
+          "name": "Cambiar Estado Servicio",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"suspended\"\n}"
+            },
+            "url": {"raw": "{{base_url}}/api/admin/services/1/status", "host": ["{{base_url}}"], "path": ["api", "admin", "services", "1", "status"]},
+            "description": "Cambia el estado de un servicio.\n\n**Estados válidos:**\n- active: Servicio activo (cliente puede usar el servicio)\n- suspended: Servicio suspendido (cliente no puede usar el servicio)\n\n**Uso común:** Suspender por falta de pago"
+          }
+        },
+        {
+          "name": "Eliminar Servicio",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "{{base_url}}/api/admin/services/1", "host": ["{{base_url}}"], "path": ["api", "admin", "services", "1"]},
+            "description": "Elimina un servicio permanentemente.\n\n**Precaución:** Esta acción no se puede deshacer"
+          }
+        }
+      ],
+      "description": "Gestión administrativa de servicios."
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
