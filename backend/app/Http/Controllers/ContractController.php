@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
 class ContractController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Obtener lista de contratos del usuario autenticado
      */
     public function index()
     {
@@ -19,7 +19,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Crear un nuevo contrato
      */
     public function store(Request $request)
     {
@@ -75,7 +75,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     * Mostrar un contrato específico
      */
     public function show(string $id)
     {
@@ -89,7 +89,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
+     * Actualizar un contrato
      */
     public function update(Request $request, string $id)
     {
@@ -132,7 +132,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Eliminar un contrato
      */
     public function destroy(string $id)
     {
@@ -168,7 +168,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Update contract status (Admin only)
+     * Actualizar estado de un contrato (Solo administrador)
      */
     public function updateStatus(Request $request, string $id)
     {
@@ -216,7 +216,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Search contract by contract number (Admin only)
+     * Buscar contrato por número (Solo administrador)
      */
     public function searchByContractNumber(string $contractNumber)
     {
@@ -276,7 +276,7 @@ class ContractController extends Controller
     }
 
     /**
-     * Delete contract (Admin only)
+     * Eliminar contrato (Solo administrador)
      */
     public function adminDestroy(string $id)
     {

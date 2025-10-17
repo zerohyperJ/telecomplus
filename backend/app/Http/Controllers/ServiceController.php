@@ -33,7 +33,7 @@ class ServiceController extends Controller
         }
 
         try {
-            // Ensure the contract belongs to the authenticated user
+            // Asegurar que el contrato pertenece al usuario autenticado
             $contract = Contract::where('id', $request->contract_id)
                 ->where('user_id', auth()->id())
                 ->first();
@@ -45,7 +45,7 @@ class ServiceController extends Controller
                 ], 404);
             }
 
-            // Check if contract already has a service (limit 1 per contract)
+            // Verificar si el contrato ya tiene un servicio (límite 1 por contrato)
             if ($contract->services()->count() > 0) {
                 return response()->json([
                     'message' => 'Service limit exceeded',
@@ -183,7 +183,7 @@ class ServiceController extends Controller
         }
 
         try {
-            // Check if contract already has a service (limit 1 per contract)
+            // Verificar si el contrato ya tiene un servicio (límite 1 por contrato)
             $contract = Contract::find($request->contract_id);
             if ($contract->services()->count() > 0) {
                 return response()->json([
